@@ -1,0 +1,13 @@
+{
+  "name": "crowdshift",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Popup store staffing and queue simulator",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "benchmark": "node experiments.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

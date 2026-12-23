@@ -1,0 +1,7 @@
+profile,plan,repetitions,averageWait,p95Wait,slaPercent,maxQueue,cost
+early,base,30,34.95,58.5,8.4,46.27,240321
+early,targeted,30,9.33,23.11,42.44,20.83,260835
+late,base,30,13.85,47.38,51.7,40.9,268998
+late,targeted,30,3.7,11.14,70.55,16.6,277036
+steady,base,30,2.14,8.26,84.75,8,220390
+steady,targeted,30,1.46,6.64,90.28,7.1,256439
