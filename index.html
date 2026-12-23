@@ -3,68 +3,113 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f8">
   <title>CrowdShift · 팝업스토어 운영 시뮬레이터</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><span class="mark">C</span><strong>CrowdShift</strong><span class="tag">OPERATIONS LAB</span></div>
-    <span class="status"><i></i> 시뮬레이션</span>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <path d="M5 19V9m6 10V5m6 14v-7m6 7v-4" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <strong>CrowdShift</strong>
+        <span class="brand-divider"></span>
+        <span class="brand-sub">운영 시뮬레이터</span>
+      </div>
+      <span class="status"><i></i> 가상 데이터</span>
+    </div>
   </header>
+
   <main>
     <section class="intro">
-      <div class="eyebrow">POP-UP STORE PLANNING</div>
-      <h1>대기열을 줄이는<br>직원 배치 실험</h1>
-      <p>동일한 방문객 흐름에서 기본 배치와 피크 시간 집중 배치의 대기시간·인건비를 비교합니다.</p>
+      <p class="eyebrow">POP-UP STORE PLANNING</p>
+      <h1>팝업스토어 대기열 시뮬레이터</h1>
+      <p class="intro-copy">방문객 흐름에 맞춰 직원 배치를 조절하고 대기시간과 인건비를 비교하세요.</p>
     </section>
+
     <div class="workspace">
-      <aside class="panel controls">
-        <div class="section-label">01 / INPUTS</div>
-        <h2>운영 조건</h2>
-        <label class="select-label">방문 패턴
+      <aside class="panel controls" aria-labelledby="controls-title">
+        <div class="control-head">
+          <h2 id="controls-title">운영 조건</h2>
+          <button id="reset" class="text-button" type="button">초기화</button>
+        </div>
+        <div class="control">
+          <label for="profile">방문 패턴</label>
           <select id="profile">
             <option value="late">종료 직전 집중</option>
             <option value="steady">일정한 유입</option>
             <option value="early">초반 집중</option>
           </select>
-        </label>
-        <label class="range-label" for="rate">기본 방문객 / 시간 <output id="rate-out"></output></label>
-        <input id="rate" type="range" min="10" max="90" step="5" value="35">
-        <label class="range-label" for="service">평균 처리시간 <output id="service-out"></output></label>
-        <input id="service" type="range" min="1" max="10" step="0.5" value="4">
-        <label class="range-label" for="staff">기본 직원 <output id="staff-out"></output></label>
-        <input id="staff" type="range" min="1" max="8" step="1" value="3">
-        <label class="range-label" for="extra">피크 추가 직원 <output id="extra-out"></output></label>
-        <input id="extra" type="range" min="0" max="5" step="1" value="2">
-        <label class="range-label" for="wage">시간당 인건비 <output id="wage-out"></output></label>
-        <input id="wage" type="range" min="10000" max="30000" step="1000" value="18000">
-        <div class="seed-row"><span id="seed">시드 42</span><button id="reroll" class="secondary">방문객 재생성</button></div>
-        <button id="reset" class="reset">기본값 복원</button>
+        </div>
+        <div class="control">
+          <label for="rate">기본 방문객 / 시간 <output id="rate-out" for="rate"></output></label>
+          <input id="rate" type="range" min="10" max="90" step="5" value="35">
+        </div>
+        <div class="control">
+          <label for="service">평균 처리시간 <output id="service-out" for="service"></output></label>
+          <input id="service" type="range" min="1" max="10" step="0.5" value="4">
+        </div>
+        <div class="control">
+          <label for="staff">기본 직원 <output id="staff-out" for="staff"></output></label>
+          <input id="staff" type="range" min="1" max="8" step="1" value="3">
+        </div>
+        <div class="control">
+          <label for="extra">추가 직원 <output id="extra-out" for="extra"></output></label>
+          <input id="extra" type="range" min="0" max="5" step="1" value="2">
+        </div>
+        <div class="control">
+          <label for="wage">시간당 인건비 <output id="wage-out" for="wage"></output></label>
+          <input id="wage" type="range" min="10000" max="30000" step="1000" value="18000">
+        </div>
+        <div class="seed-row">
+          <span id="seed">시드 42</span>
+          <button id="reroll" class="secondary" type="button">방문객 재생성</button>
+        </div>
       </aside>
-      <section class="results">
-        <div class="panel overview">
-          <div class="section-label">02 / COMPARISON</div>
-          <h2>배치 전략 비교</h2>
-          <p class="muted" id="summary"></p>
-          <div class="metric-grid" id="metrics" aria-live="polite"></div>
-        </div>
-        <div class="panel chart-panel">
-          <div class="panel-head">
-            <div><div class="section-label">03 / QUEUE</div><h2>시간대별 대기열</h2></div>
-            <div class="legend"><span><i class="base"></i> 기본</span><span><i class="target"></i> 집중</span></div>
+
+      <div class="results">
+        <section class="overview" aria-labelledby="comparison-title">
+          <div class="section-head">
+            <div>
+              <h2 id="comparison-title">배치 전략 비교</h2>
+              <p id="summary" class="muted"></p>
+            </div>
           </div>
-          <canvas id="chart" aria-label="기본 및 집중 배치의 시간대별 대기열 그래프" role="img"></canvas>
-          <p class="muted">음영은 선택한 패턴의 피크 시간입니다. 4시간 이후 잔여 고객 처리 시간도 포함합니다.</p>
-        </div>
-        <div class="panel playback">
-          <div class="panel-head"><div><div class="section-label">04 / PLAYBACK</div><h2>현장 재생</h2></div><strong id="clock">00:00</strong></div>
+          <div id="metrics" class="metric-grid" aria-live="polite"></div>
+          <div id="details" class="detail-grid"></div>
+        </section>
+
+        <section class="panel chart-panel" aria-labelledby="chart-title">
+          <div class="panel-head">
+            <h2 id="chart-title">시간대별 대기열</h2>
+            <div class="legend" aria-label="그래프 범례">
+              <span><i class="base"></i> 기본</span>
+              <span><i class="target"></i> 집중</span>
+            </div>
+          </div>
+          <canvas id="chart" aria-label="기본 및 집중 배치의 시간별 대기열 그래프" role="img"></canvas>
+          <p class="caption">옅은 영역은 추가 배치 시간입니다. 잔여 고객 처리 시간도 포함합니다.</p>
+        </section>
+
+        <section class="panel playback" aria-labelledby="playback-title">
+          <div class="panel-head">
+            <h2 id="playback-title">현장 재생</h2>
+            <strong id="clock">00:00</strong>
+          </div>
           <canvas id="scene" aria-label="선택 시점의 집중 배치 대기열과 처리 직원" role="img"></canvas>
-          <div class="play-controls"><button id="play">▶ 재생</button><input id="seek" type="range" min="0" max="240" step="0.1" value="0" aria-label="재생 시점"></div>
-          <p id="scene-text" class="muted"></p>
-        </div>
-      </section>
+          <div class="play-controls">
+            <button id="play" class="play-button" type="button">▶ 재생</button>
+            <input id="seek" type="range" min="0" max="240" step="0.1" value="0" aria-label="재생 시점">
+          </div>
+          <p id="scene-text" class="caption"></p>
+        </section>
+      </div>
     </div>
-    <footer>가상 방문객 기반 · 5분 이내 대기 비율 · 실제 매장 운영 전 현장 데이터 검증 필요</footer>
+    <footer>가상 방문객 기반 · 실제 매장 운영 전 현장 데이터 검증이 필요합니다.</footer>
   </main>
   <script type="module" src="/src/app.js"></script>
 </body>
