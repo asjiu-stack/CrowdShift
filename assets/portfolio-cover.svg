@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" role="img" aria-label="CrowdShift project cover">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#112c35"/><stop offset="1" stop-color="#151a26"/></linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#72e3cb" stroke-opacity=".12"/></pattern>
+  </defs>
+  <rect width="1200" height="260" rx="18" fill="url(#bg)"/>
+  <rect x="710" width="490" height="260" fill="url(#grid)"/>
+  <path d="M56 47 H85" stroke="#72e3cb" stroke-width="3" stroke-linecap="round"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="98" y="52" fill="#72e3cb" font-size="13" font-weight="700" letter-spacing="2.1">PERSONAL 01 / SIMULATION</text>
+    <text x="54" y="139" fill="#f8f8fa" font-size="66" font-weight="700" letter-spacing="-2.5">CrowdShift</text>
+    <text x="57" y="187" fill="#d4d9e3" font-size="22">Queue &amp; staffing simulator</text>
+  </g>
+  <g transform="translate(811 9)" color="#72e3cb" fill="none" stroke="#72e3cb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 161 H84 V126 H150 V91 H216 V56 H310" stroke-width="3" opacity=".65"/>
+      <path d="M18 183 H104 V148 H170 V113 H236 V78 H310" stroke-width="2" opacity=".35"/>
+      <circle cx="49" cy="144" r="8"/><circle cx="115" cy="109" r="8"/>
+      <circle cx="181" cy="74" r="8"/><circle cx="252" cy="39" r="8"/>
+      <path d="M18 205 H310" opacity=".3"/>
+    </g>
+  <path d="M56 226 H290" stroke="#72e3cb" stroke-opacity=".45"/>
+</svg>

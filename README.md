@@ -1,4 +1,9 @@
-# CrowdShift
+<p align="center">
+  <img src="./assets/portfolio-cover.svg" alt="CrowdShift 프로젝트 표지" width="100%" />
+</p>
+
+<p align="center"><strong>팝업스토어의 방문객 대기시간과 직원 배치 비용을 비교하는 시뮬레이터.</strong></p>
+<p align="center">JavaScript · Canvas · Node.js</p>
 
 팝업스토어의 방문객 유입과 직원 배치에 따른 대기열을 비교하는 브라우저 시뮬레이터입니다. 같은 방문객과 처리시간을 두 배치 전략에 적용해 대기시간과 인건비를 비교합니다.
 
